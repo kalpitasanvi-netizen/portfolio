@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>संस्कृतस्पन्दनम्</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:
+        radial-gradient(circle at top left,#fff3d6,transparent 35%),
+        linear-gradient(135deg,#fffaf0,#f5ead7);
+    color:#35220f;
+    min-height:100vh;
+}
+
+/* HEADER */
+
+header{
+    position:relative;
+    overflow:hidden;
+    padding:55px 20px 45px;
+    text-align:center;
+    background:
+        linear-gradient(135deg,#5b170b,#8d2d12,#b65c1d);
+    color:white;
+}
+
+header:before{
+    content:"ॐ";
+    position:absolute;
+    font-size:220px;
+    opacity:.08;
+    left:5%;
+    top:-65px;
+}
+
+header:after{
+    content:"संस्कृतम्";
+    position:absolute;
+    font-size:90px;
+    opacity:.07;
+    right:3%;
+    bottom:-20px;
+}
+
+.logo{
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+header h1{
+    font-family:Georgia,serif;
+    font-size:clamp(35px,6vw,65px);
+    letter-spacing:1px;
+}
+
+.subtitle{
+    margin-top:12px;
+    font-size:20px;
+    opacity:.95;
+}
+
+.students{
+    margin-top:22px;
+    font-weight:600;
+    font-size:17px;
+}
+
+/* NAV */
+
+nav{
+    background:#35150d;
+    padding:14px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 18px;
+    font-weight:600;
+}
+
+nav a:hover{
+    color:#ffd27d;
+}
+
+/* MAIN */
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.intro{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.intro h2{
+    font-family:Georgia,serif;
+    font-size:35px;
+    color:#70220f;
+}
+
+.intro p{
+    max-width:750px;
+    margin:12px auto;
+    line-height:1.7;
+    color:#684d37;
+}
+
+/* MOOD */
+
+.mood-section{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(75,35,10,.12);
+    text-align:center;
+}
+
+.mood-section h2{
+    font-family:Georgia,serif;
+    color:#70220f;
+    margin-bottom:20px;
+}
+
+.moods{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:13px;
+}
+
+.mood-btn{
+    border:2px solid #ead5b6;
+    background:#fffaf2;
+    border-radius:17px;
+    padding:17px 10px;
+    cursor:pointer;
+    transition:.25s;
+    font-size:16px;
+    color:#4b2b18;
+}
+
+.mood-btn span{
+    display:block;
+    font-size:30px;
+    margin-bottom:7px;
+}
+
+.mood-btn:hover,
+.mood-btn.active{
+    background:#8d2d12;
+    color:white;
+    border-color:#8d2d12;
+    transform:translateY(-4px);
+}
+
+/* GENERATE */
+
+.generate-area{
+    text-align:center;
+    margin-top:25px;
+}
+
+.generate-btn{
+    border:0;
+    padding:15px 35px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#8d2d12,#c05a1b);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(141,45,18,.25);
+    transition:.25s;
+}
+
+.generate-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* SHLOKA CARD */
+
+#result{
+    display:none;
+    margin-top:35px;
+}
+
+.shloka-card{
+    background:white;
+    border-radius:28px;
+    padding:40px;
+    box-shadow:0 15px 45px rgba(75,35,10,.14);
+}
+
+.mood-label{
+    text-align:center;
+    color:#9b5521;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.shloka{
+    margin:25px auto;
+    max-width:850px;
+    text-align:center;
+    font-family:"Noto Serif Devanagari","Mangal",serif;
+    font-size:clamp(25px,4vw,40px);
+    line-height:1.8;
+    color:#701d0c;
+}
+
+.divider{
+    width:80px;
+    height:3px;
+    background:#c9782c;
+    margin:20px auto 30px;
+    border-radius:10px;
+}
+
+/* MEANINGS */
+
+.meanings{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.info-box{
+    padding:23px;
+    border-radius:18px;
+    background:#fff8ed;
+    border-left:5px solid #a84717;
+}
+
+.info-box h3{
+    margin-bottom:10px;
+    color:#76250f;
+}
+
+.info-box p{
+    line-height:1.7;
+}
+
+/* FACT */
+
+.fact{
+    margin-top:20px;
+    padding:22px;
+    background:#fff2cc;
+    border-radius:18px;
+}
+
+.fact h3{
+    color:#795000;
+    margin-bottom:8px;
+}
+
+/* AUDIO */
+
+.audio-section{
+    margin-top:30px;
+    padding:25px;
+    border-radius:20px;
+    background:#35150d;
+    color:white;
+}
+
+.audio-section h2{
+    margin-bottom:18px;
+}
+
+.voice-select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:0;
+    margin-bottom:18px;
+}
+
+.audio-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.audio-btn{
+    padding:12px 20px;
+    border:0;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.play{
+    background:#f2b84b;
+}
+
+.pause{
+    background:#eee;
+}
+
+.stop{
+    background:#e87961;
+    color:white;
+}
+
+.control{
+    margin-top:20px;
+}
+
+.control label{
+    display:block;
+    margin-bottom:8px;
+}
+
+input[type=range]{
+    width:100%;
+    accent-color:#e7a23c;
+}
+
+/* PRACTICE */
+
+.practice{
+    margin-top:30px;
+    padding:28px;
+    border-radius:22px;
+    background:#f7eee1;
+}
+
+.practice h2{
+    color:#70220f;
+    margin-bottom:10px;
+}
+
+.practice p{
+    line-height:1.6;
+}
+
+.practice-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:18px;
+}
+
+.practice-btn{
+    padding:13px 20px;
+    border:0;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+    background:#70220f;
+    color:white;
+}
+
+.practice-btn.secondary{
+    background:#d79a4a;
+}
+
+#practiceResult{
+    margin-top:20px;
+    padding:18px;
+    border-radius:15px;
+    background:white;
+    display:none;
+}
+
+.score{
+    font-size:30px;
+    font-weight:bold;
+    color:#70220f;
+    margin-bottom:8px;
+}
+
+/* ABOUT */
+
+.about{
+    margin-top:35px;
+    background:white;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 10px 35px rgba(75,35,10,.1);
+}
+
+.about h2{
+    font-family:Georgia,serif;
+    color:#70220f;
+    margin-bottom:15px;
+}
+
+.about p{
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:40px;
+    background:#35150d;
+    color:white;
+    text-align:center;
+    padding:30px 15px;
+}
+
+footer strong{
+    color:#ffd27d;
+}
+
+/* RECORDING CONTROLS */
+
+.recording-status{
+    margin-top:14px;
+    padding:12px 15px;
+    border-radius:12px;
+    background:white;
+    color:#4b2b18;
+    font-weight:600;
+}
+
+.practice-btn.record{
+    background:#9b2d20;
+}
+
+.practice-btn.clear{
+    background:#7b5a32;
+}
+
+.practice-btn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.audio-section .voice-status{
+    display:inline-block;
+    margin-bottom:14px;
+    padding:7px 12px;
+    border-radius:18px;
+    background:rgba(255,255,255,.12);
+    font-size:14px;
+}
+
+
+/* QUIZ */
+
+.quiz-section{
+    padding:70px 8%;
+    text-align:center;
+}
+
+.quiz-intro{
+    margin:10px auto 25px;
+    max-width:700px;
+}
+
+.quiz-card{
+    max-width:760px;
+    margin:auto;
+    padding:30px;
+    border-radius:22px;
+    background:rgba(255,255,255,.95);
+    box-shadow:0 12px 35px rgba(0,0,0,.12);
+    color:#4b2b18;
+}
+
+.quiz-progress{
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.quiz-card h3{
+    line-height:1.6;
+    margin-bottom:22px;
+}
+
+.quiz-options{
+    display:grid;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.quiz-option{
+    width:100%;
+    padding:14px 18px;
+    border-radius:12px;
+    border:2px solid #d8c3a8;
+    background:#fff;
+    color:#4b2b18;
+    font-size:16px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.quiz-option:hover{
+    transform:translateY(-2px);
+    border-color:#9b2d20;
+}
+
+.quiz-option.correct{
+    background:#dff2df;
+    border-color:#4b8b4b;
+}
+
+.quiz-option.wrong{
+    background:#f7dddd;
+    border-color:#b44;
+}
+
+.quiz-feedback{
+    min-height:28px;
+    margin-bottom:15px;
+    font-weight:700;
+}
+
+.quiz-score{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:800;
+}
+
+
+/* QUOTE OF THE DAY */
+
+.quote-day{
+    padding:65px 8%;
+    text-align:center;
+}
+
+.quote-card{
+    max-width:780px;
+    margin:0 auto;
+    padding:35px 30px;
+    border-radius:24px;
+    background:rgba(255,255,255,.96);
+    color:#4b2b18;
+    box-shadow:0 12px 35px rgba(0,0,0,.13);
+    position:relative;
+    overflow:hidden;
+}
+
+.quote-mark{
+    font-size:70px;
+    line-height:.7;
+    opacity:.25;
+}
+
+.daily-quote{
+    font-size:26px;
+    font-weight:800;
+    line-height:1.7;
+    margin:15px 0 10px;
+}
+
+.quote-meaning{
+    font-size:16px;
+    line-height:1.7;
+    margin-bottom:22px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+
+    .meanings{
+        grid-template-columns:1fr;
+    }
+
+    .shloka-card{
+        padding:25px 18px;
+    }
+
+    nav a{
+        margin:0 7px;
+        font-size:14px;
+    }
+
+    header{
+        padding:40px 15px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+
+    <div class="logo">ॐ</div>
+
+    <h1>संस्कृतस्पन्दनम्</h1>
+
+    <div class="subtitle">
+        प्राचीनज्ञानम् • आधुनिकप्रौद्योगिकी
+    </div>
+
+    <div class="students">
+        By Sanvi Mahapatra & Kripa Kadambari Jena
+        <br>
+        Class 9 • Section A
+    </div>
+
+</header>
+
+
+<nav>
+
+    <a href="#home">मुखपृष्ठम्</a>
+    <a href="#moods">भावाः</a>
+    <a href="#result">श्लोकः</a>
+    <a href="#about">परिचयः</a>
+
+</nav>
+
+
+<main class="container" id="home">
+
+    <section class="intro">
+
+        <h2>प्रौद्योगिक्या संस्कृतस्य पुनराविष्कारः</h2>
+
+        <p>
+            Sanskrit carries thousands of years of literature,
+            philosophy and wisdom. Our project uses modern
+            technology to make Sanskrit interactive and enjoyable
+            for today's generation.
+        </p>
+
+    </section>
+
+
+    <!-- MOOD SECTION -->
+
+    <section class="mood-section" id="moods">
+
+        <h2>अद्य भवतः भावः कः?</h2>
+
+        <div class="moods">
+
+            <button class="mood-btn" data-mood="happy">
+                <span>😊</span>
+                आनन्दितः
+            </button>
+
+            <button class="mood-btn" data-mood="sad">
+                <span>😔</span>
+                खिन्नः
+            </button>
+
+            <button class="mood-btn" data-mood="motivated">
+                <span>🔥</span>
+                प्रेरितः
+            </button>
+
+            <button class="mood-btn" data-mood="calm">
+                <span>🧘</span>
+                शान्तः
+            </button>
+
+            <button class="mood-btn" data-mood="confused">
+                <span>🤔</span>
+                भ्रान्तः
+            </button>
+
+            <button class="mood-btn" data-mood="focused">
+                <span>🎯</span>
+                एकाग्रः
+            </button>
+
+            <button class="mood-btn" data-mood="grateful">
+                <span>🙏</span>
+                कृतज्ञः
+            </button>
+
+            <button class="mood-btn" data-mood="brave">
+                <span>🦁</span>
+                साहसी
+            </button>
+
+        </div>
+
+
+        <div class="generate-area">
+
+            <button class="generate-btn" onclick="generateश्लोकः()">
+                ✨ Generate My श्लोकः
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULT -->
+
+    <section id="result">
+
+        <div class="shloka-card">
+
+            <div class="mood-label" id="moodLabel">
+                Your श्लोकः
+            </div>
+
+
+            <div class="shloka" id="shloka">
+            </div>
+
+            <div class="divider"></div>
+
+
+            <div class="meanings">
+
+                <div class="info-box">
+
+                    <h3>🇮🇳 हिन्दी अर्थ</h3>
+
+                    <p id="hindi">
+                    </p>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <h3>🌍 आङ्ग्लार्थः</h3>
+
+                    <p id="english">
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="fact">
+
+                <h3>💡 किं भवन्तः जानन्ति?</h3>
+
+                <p id="fact"></p>
+
+            </div>
+
+
+            <!-- AI VOICE -->
+
+            <div class="audio-section">
+
+                <h2>🔊 संस्कृतस्य AI-स्वरः</h2>
+
+                <p style="margin-bottom:15px;">
+                    यन्त्रे उपलब्धेन संस्कृत-भारतीय-स्वरेण श्लोकस्य स्पष्टं उच्चारणं शृणुत।
+                </p>
+
+                <div class="voice-status" id="voiceStatus">
+                    🔎 संस्कृत-स्वरस्य अन्वेषणं प्रचलति...
+                </div>
+
+                <button class="practice-btn" id="speakShlokaBtn"
+                        onclick="speakCurrentShloka()"
+                        style="margin-bottom:14px;">
+                    🔊 श्लोकं शृणुत
+                </button>
+
+                <div id="aiPronunciationStatus"
+                     class="voice-status"
+                     style="margin-bottom:14px;">
+                    🤖 AI-संस्कृत-उच्चारणम् — स्पष्टोच्चारणाय सज्जम्
+                </div>
+
+                <label for="indianVoiceSelect" style="display:block;margin-bottom:7px;">
+                    🇮🇳 भारतीयः स्वरः
+                </label>
+                <select id="indianVoiceSelect" class="voice-select"
+                        onchange="selectIndianVoice(this.value)"
+                        style="margin-bottom:14px;">
+                    <option value="auto">स्वयमेव श्रेष्ठः स्वरः</option>
+                </select>
+
+                <div class="voice-status" style="font-size:13px;">
+                    💡 संस्कृत-स्वरः उपलब्धः चेत् सः प्रथमं चयनितः भविष्यति।
+                    अन्यथा भारतीय हिन्दी/अङ्ग्ल-स्वरः प्रयुज्यते।
+                </div>
+
+                <select id="voiceSelect" class="voice-select">
+                    <option>
+                        उपलब्धस्वराः लोड् भवन्ति...
+                    </option>
+                </select>
+
+
+                <div class="audio-buttons">
+
+                    <button class="audio-btn play"
+                            onclick="speakCurrentShloka()">
+                        ▶ श्रावयतु
+                    </button>
+
+                    <button class="audio-btn pause"
+                            onclick="pauseSpeech()">
+                        ⏸ विरामः
+                    </button>
+
+                    <button class="audio-btn pause"
+                            onclick="resumeSpeech()">
+                        ▶ पुनः
+                    </button>
+
+                    <button class="audio-btn stop"
+                            onclick="stopSpeech()">
+                        ⏹ स्थगयतु
+                    </button>
+
+                </div>
+
+
+                <div class="control">
+
+                    <label>
+                        गति:
+                        <strong id="speedValue">0.8×</strong>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="speed"
+                        min="0.5"
+                        max="1.5"
+                        step="0.1"
+                        value="0.8"
+                        oninput="updateSpeed()"
+                    >
+
+                </div>
+
+
+                <div class="control">
+
+                    <label>
+                        स्वर-तीव्रता:
+                        <strong id="pitchValue">1.0</strong>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="pitch"
+                        min="0.5"
+                        max="1.5"
+                        step="0.1"
+                        value="1"
+                        oninput="updatePitch()"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PRACTICE -->
+
+            <div class="practice" id="quiz">
+
+                <h2>🎤 अभ्यासः Mode</h2>
+
+                <p>
+                    Listen to the shloka first. Then try saying it
+                    yourself. Your browser will convert your speech
+                    into text and compare it with the Sanskrit
+                    sentence.
+                </p>
+
+
+                <div class="practice-buttons">
+
+                    <button class="practice-btn"
+                            onclick="startअभ्यासः()">
+                        🎙 Start अभ्यासः
+                    </button>
+
+                    <button class="practice-btn secondary"
+                            onclick="stopअभ्यासः()">
+                        ⏹ स्थगयतु
+                    </button>
+
+                </div>
+
+
+                <div id="practiceResult">
+
+                    <div class="score"
+                         id="score">
+                    </div>
+
+                    <p>
+                        <strong>भवता उक्तम्:</strong>
+                    </p>
+
+                    <p id="spokenText">
+                    </p>
+
+                    <br>
+
+                    <p>
+                        <strong>लक्ष्यम्:</strong>
+                    </p>
+
+                    <p id="targetText">
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div style="text-align:center;margin-top:25px;">
+
+                <button
+                    class="generate-btn"
+                    onclick="generateAnother()">
+
+                    🔄 अन्यं श्लोकं जनयतु
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    
+<section class="quiz-section" id="quiz">
+
+    <h2>🧠 संस्कृत-प्रश्नोत्तरी</h2>
+
+    <p class="quiz-intro">
+        संस्कृतज्ञानं परीक्षताम् — प्रश्नस्य उचितम् उत्तरं चिनुत।
+    </p>
+
+    <div class="quiz-card">
+
+        <div class="quiz-progress" id="quizProgress">
+            प्रश्नः १ / ५
+        </div>
+
+        <h3 id="quizQuestion">
+            संस्कृतभाषा कस्य देशस्य प्राचीनभाषासु एका अस्ति?
+        </h3>
+
+        <div class="quiz-options" id="quizOptions"></div>
+
+        <div class="quiz-feedback" id="quizFeedback"></div>
+
+        <button class="practice-btn" id="quizNext"
+                onclick="nextQuizQuestion()"
+                disabled>
+            अग्रिमः प्रश्नः →
+        </button>
+
+        <div class="quiz-score" id="quizScore" style="display:none;"></div>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+        <h2>🌱 अस्माकं दृष्टिः</h2>
+
+        <p>
+            <strong>संस्कृतस्पन्दनम्</strong> इत्यस्य उद्देश्यं भारतस्य
+            प्राचीनभाषिकपरम्परां आधुनिकडिजिटलप्रौद्योगिक्या सह संयोजयितुम् अस्ति।
+            संस्कृतं केवलं पाठ्यपुस्तकेषु पठनीयम् न भवेत्, अपितु अनुभावनीयम्,
+            श्रोतव्यम्, वक्तव्यम्, अभ्यासनीयम् च भवेत्—इति अस्माकं प्रयासः।
+        </p>
+
+        <p style="margin-top:15px;">
+            अस्मिन् जालपुटे उपयोक्ता स्वभावानुसारं श्लोकं प्राप्तुं शक्नोति,
+            तस्य अर्थं ज्ञातुं शक्नोति, संस्कृतस्वरं श्रोतुं शक्नोति तथा
+            स्वस्य उच्चारणस्य अभ्यासं कर्तुं शक्नोति।
+        </p>
+
+        <p style="margin-top:15px;">
+            ध्वन्यभिलेखनस्य सुविधया विद्यार्थी स्वध्वनिं पुनः श्रुत्वा
+            आत्मनिरीक्षणं कर्तुं शक्नोति। प्रौद्योगिक्याः माध्यमेन
+            संस्कृतं युवानां कृते अधिकं सुलभं, संवादात्मकं, रोचकं च
+            कर्तुं वयं प्रयतामहे।
+        </p>
+
+    </section>
+
+</main>
+
+
+
+<section class="quote-day" id="quote">
+
+    <h2>🌅 आजस्य सुविचारः</h2>
+
+    <div class="quote-card">
+
+        <div class="quote-mark">“</div>
+
+        <p id="dailyQuote" class="daily-quote">
+            सत्यमेव जयते।
+        </p>
+
+        <p id="dailyQuoteMeaning" class="quote-meaning">
+            सत्यस्य एव विजयः भवति।
+        </p>
+
+        <button class="practice-btn" onclick="newDailyQuote()">
+            🔄 अन्यः सुविचारः
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>
+        <strong>संस्कृतस्पन्दनम्</strong>
+    </p>
+
+    <p style="margin-top:8px;">
+        सान्वी महापात्रा तथा कृपा कादम्बरी जेना
+        • नवमी कक्षा • क-विभागः
+    </p>
+
+    <p style="margin-top:15px;">
+        संस्कृतस्य पुनरुत्थानाय — परम्परायै प्रौद्योगिकी
+    </p>
+
+</footer>
+
+
+
+<script>
+
+/* =====================================================
+   SHLOKA DATABASE
+===================================================== */
+
+const shlokas = {
+
+happy: [
+
+{
+text:"सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः।",
+hindi:"सभी सुखी रहें और सभी रोगों से मुक्त रहें।",
+english:"May everyone be happy and free from illness.",
+fact:"This is a famous peace prayer expressing the wish for universal well-being."
+},
+
+{
+text:"आनन्दो ब्रह्मेति व्यजानात्।",
+hindi:"आनन्द ही ब्रह्म है, ऐसा जाना गया।",
+english:"Bliss is understood as the ultimate reality.",
+fact:"The idea of bliss is deeply connected with Indian philosophical thought."
+}
+
+],
+
+sad:[
+
+{
+text:"उद्धरेदात्मनाऽत्मानं नात्मानमवसादयेत्।",
+hindi:"मनुष्य को स्वयं अपने आप को ऊपर उठाना चाहिए और स्वयं को गिराना नहीं चाहिए।",
+english:"One should uplift oneself and not allow oneself to fall.",
+fact:"This teaching appears in the Bhagavad Gita and emphasizes inner strength."
+},
+
+{
+text:"न हि कल्याणकृत्कश्चिद् दुर्गतिं तात गच्छति।",
+hindi:"जो शुभ कार्य करता है, उसका कभी बुरा परिणाम नहीं होता।",
+english:"One who performs good actions never meets an evil end.",
+fact:"This teaching encourages hope and perseverance."
+}
+
+],
+
+motivated:[
+
+{
+text:"कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
+hindi:"तुम्हारा अधिकार केवल कर्म करने में है, उसके फल पर नहीं।",
+english:"You have a right to action, but not to the fruits of action.",
+fact:"This is one of the best-known teachings of the Bhagavad Gita."
+},
+
+{
+text:"उद्योगिनं पुरुषसिंहमुपैति लक्ष्मीः।",
+hindi:"परिश्रमी और साहसी व्यक्ति को सफलता प्राप्त होती है।",
+english:"Prosperity comes to the hardworking and courageous person.",
+fact:"The verse highlights the importance of effort."
+}
+
+],
+
+calm:[
+
+{
+text:"शान्ताकारं भुजगशयनं पद्मनाभं सुरेशम्।",
+hindi:"शांत स्वरूप वाले, सर्प पर शयन करने वाले भगवान विष्णु को नमन।",
+english:"Salutations to the peaceful divine form of Lord Vishnu.",
+fact:"This devotional verse is traditionally associated with meditation and calmness."
+},
+
+{
+text:"ॐ शान्तिः शान्तिः शान्तिः।",
+hindi:"सर्वत्र शांति हो।",
+english:"May there be peace.",
+fact:"The word 'Shanti' is traditionally repeated three times to invoke peace."
+}
+
+],
+
+confused:[
+
+{
+text:"सत्यं वद। धर्मं चर।",
+hindi:"सत्य बोलो और धर्म का आचरण करो।",
+english:"Speak the truth and follow righteousness.",
+fact:"These teachings are associated with the Taittiriya Upanishad."
+},
+
+{
+text:"विद्या ददाति विनयं विनयाद् याति पात्रताम्।",
+hindi:"विद्या विनय देती है और विनय से योग्यता प्राप्त होती है।",
+english:"Knowledge gives humility, and humility leads to worthiness.",
+fact:"This verse presents education as a path toward character."
+}
+
+],
+
+focused:[
+
+{
+text:"योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।",
+hindi:"हे अर्जुन, आसक्ति छोड़कर योग में स्थित होकर कर्म करो।",
+english:"Perform your actions with steadiness and without attachment.",
+fact:"The verse encourages balanced and focused action."
+},
+
+{
+text:"मन एव मनुष्याणां कारणं बन्धमोक्षयोः।",
+hindi:"मनुष्य के बंधन और मुक्ति का कारण मन ही है।",
+english:"The mind itself is the cause of bondage and liberation.",
+fact:"Indian philosophy gives great importance to training and understanding the mind."
+}
+
+],
+
+grateful:[
+
+{
+text:"माता भूमिः पुत्रोऽहं पृथिव्याः।",
+hindi:"पृथ्वी मेरी माता है और मैं पृथ्वी का पुत्र हूँ।",
+english:"The Earth is my mother and I am her child.",
+fact:"This beautiful idea expresses respect and gratitude toward the Earth."
+},
+
+{
+text:"सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः।",
+hindi:"सभी सुखी रहें और सभी स्वस्थ रहें।",
+english:"May everyone be happy and healthy.",
+fact:"It expresses goodwill not only for oneself but for everyone."
+}
+
+],
+
+brave:[
+
+{
+text:"न दैन्यं न पलायनम्।",
+hindi:"न तो दुर्बलता स्वीकार करनी चाहिए और न ही भागना चाहिए।",
+english:"Neither weakness nor retreat should be one's attitude.",
+fact:"This short Sanskrit expression is often used to represent courage and determination."
+},
+
+{
+text:"वीरभोग्या वसुन्धरा।",
+hindi:"पृथ्वी वीरों द्वारा भोगी जाती है।",
+english:"The world belongs to the courageous.",
+fact:"This traditional Sanskrit saying celebrates courage and determination."
+}
+
+]
+
+};
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let selectedMood = "happy";
+
+let currentश्लोकः = null;
+
+let voices = [];
+
+let recognition = null;
+let mediaRecorder = null;
+let recordedChunks = [];
+let recordedBlob = null;
+let recordedStream = null;
+let selectedIndianVoice = null;
+
+
+/* =====================================================
+   MOOD BUTTONS
+===================================================== */
+
+document.querySelectorAll(".mood-btn").forEach(button => {
+
+    button.addEventListener("click",function(){
+
+        document
+        .querySelectorAll(".mood-btn")
+        .forEach(b => b.classList.remove("active"));
+
+        this.classList.add("active");
+
+        selectedMood = this.dataset.mood;
+
+    });
+
+});
+
+
+/* Select first mood */
+
+document
+.querySelector('.mood-btn[data-mood="happy"]')
+.classList.add("active");
+
+
+/* =====================================================
+   GENERATE SHLOKA
+===================================================== */
+
+function generateश्लोकः(){
+
+    const list = shlokas[selectedMood];
+
+    const randomIndex =
+        Math.floor(Math.random()*list.length);
+
+    currentश्लोकः = list[randomIndex];
+
+    document.getElementById("result").style.display="block";
+
+    document.getElementById("shloka").textContent =
+        currentश्लोकः.text;
+
+    document.getElementById("hindi").textContent =
+        currentश्लोकः.hindi;
+
+    document.getElementById("english").textContent =
+        currentश्लोकः.english;
+
+    document.getElementById("fact").textContent =
+        currentश्लोकः.fact;
+
+    document.getElementById("moodLabel").textContent =
+        selectedMood + " • Your Sanskrit श्लोकः";
+
+    document.getElementById("targetText").textContent =
+        currentश्लोकः.text;
+
+    document.getElementById("practiceResult").style.display="none";
+
+    stopSpeech();
+
+    document
+    .getElementById("result")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   GENERATE ANOTHER
+===================================================== */
+
+function generateAnother(){
+
+    generateश्लोकः();
+
+}
+
+
+/* =====================================================
+   LOAD VOICES
+===================================================== */
+
+function loadVoices(){
+
+    voices =
+        window.speechSynthesis.getVoices();
+
+    const select =
+        document.getElementById("voiceSelect");
+
+    select.innerHTML="";
+
+    if(voices.length===0){
+
+        const option =
+            document.createElement("option");
+
+        option.textContent =
+            "Default browser voice";
+
+        select.appendChild(option);
+
+        return;
+
+    }
+
+
+    /* Sort Sanskrit and Indian voices first */
+
+    const sorted =
+        [...voices].sort((a,b)=>{
+
+            const score = voiceScore(b)
+                         - voiceScore(a);
+
+            return score;
+
+        });
+
+
+    sorted.forEach((voice,index)=>{
+
+        const option =
+            document.createElement("option");
+
+        option.value =
+            voices.indexOf(voice);
+
+        option.textContent =
+            voice.name + " — " + voice.lang;
+
+        select.appendChild(option);
+
+    });
+
+    const best = sorted[0];
+    const status = document.getElementById("voiceStatus");
+    if(status && best){
+        status.textContent =
+            "✓ प्राथमिक संस्कृत/भारतीय स्वरः " + best.name + " — " + best.lang;
+    }
+
+}
+
+
+/* =====================================================
+   VOICE PRIORITY
+===================================================== */
+
+function voiceScore(voice){
+
+    const lang =
+        voice.lang.toLowerCase();
+
+    const name =
+        voice.name.toLowerCase();
+
+    let score=0;
+
+    if(lang.startsWith("sa"))
+        score+=200;
+
+    if(lang.startsWith("hi"))
+        score+=70;
+
+    if(lang.startsWith("mr"))
+        score+=50;
+
+    if(lang.startsWith("bn"))
+        score+=30;
+
+    if(name.includes("india"))
+        score+=20;
+
+    if(name.includes("sanskrit"))
+        score+=100;
+
+    if(name.includes("google"))
+        score+=25;
+
+    if(name.includes("natural") || name.includes("neural") || name.includes("premium"))
+        score+=20;
+
+    return score;
+
+}
+
+
+/* Browser loads voices asynchronously */
+
+loadVoices();
+
+if("onvoiceschanged" in speechSynthesis){
+
+    speechSynthesis.onvoiceschanged =
+        loadVoices;
+
+}
+
+
+/* =====================================================
+   SPEAK SHLOKA
+===================================================== */
+
+function speakश्लोकः(){
+
+    if(!currentश्लोकः){
+
+        alert("Please generate a shloka first.");
+
+        return;
+
+    }
+
+
+    speechSynthesis.cancel();
+
+
+    const utterance =
+        new SpeechSynthesisUtterance(
+            currentश्लोकः.text
+        );
+
+
+    const select =
+        document.getElementById("voiceSelect");
+
+    const selectedIndex =
+        parseInt(select.value);
+
+
+    if(!isNaN(selectedIndex) &&
+       voices[selectedIndex]){
+
+        utterance.voice =
+            voices[selectedIndex];
+
+        utterance.lang =
+            voices[selectedIndex].lang;
+
+    }
+
+    else{
+
+        utterance.lang="sa-IN";
+
+    }
+
+
+    utterance.rate =
+        parseFloat(
+            document.getElementById("speed").value
+        );
+
+
+    utterance.pitch =
+        parseFloat(
+            document.getElementById("pitch").value
+        );
+
+
+    utterance.volume=1;
+
+
+    utterance.onstart=function(){
+
+        document
+        .querySelector(".play")
+        .textContent="🔊 Playing...";
+
+    };
+
+
+    utterance.onend=function(){
+
+        document
+        .querySelector(".play")
+        .textContent="▶ श्रावयतु";
+
+    };
+
+
+    speechSynthesis.speak(utterance);
+
+}
+
+
+/* =====================================================
+   AUDIO CONTROLS
+===================================================== */
+
+function pauseSpeech(){
+
+    speechSynthesis.pause();
+
+}
+
+
+function resumeSpeech(){
+
+    speechSynthesis.resume();
+
+}
+
+
+function stopSpeech(){
+
+    speechSynthesis.cancel();
+
+    const button =
+        document.querySelector(".play");
+
+    if(button)
+        button.textContent="▶ श्रावयतु";
+
+}
+
+
+/* =====================================================
+   SPEED
+===================================================== */
+
+function updateSpeed(){
+
+    const value =
+        document.getElementById("speed").value;
+
+    document.getElementById("speedValue")
+    .textContent =
+        value + "×";
+
+}
+
+
+/* =====================================================
+   PITCH
+===================================================== */
+
+function updatePitch(){
+
+    const value =
+        document.getElementById("pitch").value;
+
+    document.getElementById("pitchValue")
+    .textContent =
+        value;
+
+}
+
+
+/* =====================================================
+   PRACTICE MODE
+===================================================== */
+
+function startअभ्यासः(){
+
+    if(!currentश्लोकः){
+
+        alert("Generate a shloka first.");
+
+        return;
+
+    }
+
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+
+    if(!SpeechRecognition){
+
+        alert(
+            "Speech recognition is not supported in this browser. Please try Google Chrome."
+        );
+
+        return;
+
+    }
+
+
+    recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang="sa-IN";
+
+    recognition.continuous=false;
+
+    recognition.interimResults=false;
+
+
+    document.getElementById("practiceResult")
+    .style.display="block";
+
+
+    document.getElementById("spokenText")
+    .textContent=
+        "Listening... Please speak clearly.";
+
+
+    recognition.onresult=function(event){
+
+        const spoken =
+            event.results[0][0].transcript;
+
+        document.getElementById("spokenText")
+        .textContent=spoken;
+
+
+        calculateScore(spoken);
+
+    };
+
+
+    recognition.onerror=function(event){
+
+        document.getElementById("spokenText")
+        .textContent=
+            "Could not hear clearly. Please try again.";
+
+    };
+
+
+    recognition.start();
+
+}
+
+
+
+
+
+/* =====================================================
+   INDIAN VOICE SAMPLE SELECTOR
+===================================================== */
+
+function populateIndianVoices(){
+
+    if(!("speechSynthesis" in window)) return;
+
+    const select = document.getElementById("indianVoiceSelect");
+    if(!select) return;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    select.innerHTML =
+        '<option value="auto">स्वयमेव श्रेष्ठः स्वरः</option>';
+
+    voices
+        .filter(v =>
+            /^sa[-_]/i.test(v.lang) ||
+            /^hi[-_]IN$/i.test(v.lang) ||
+            /^en[-_]IN$/i.test(v.lang)
+        )
+        .forEach((voice,index) => {
+
+            const option = document.createElement("option");
+            option.value = String(index);
+
+            option.textContent =
+                (voice.lang.startsWith("sa") ? "संस्कृत — " :
+                 voice.lang.startsWith("hi") ? "हिन्दी — " :
+                 "भारतीय अङ्ग्लभाषा — ") +
+                voice.name;
+
+            option.dataset.voiceName = voice.name;
+            select.appendChild(option);
+        });
+
+    /* Store the actual voice list for selection. */
+    window._indianVoices = voices.filter(v =>
+        /^sa[-_]/i.test(v.lang) ||
+        /^hi[-_]IN$/i.test(v.lang) ||
+        /^en[-_]IN$/i.test(v.lang)
+    );
+}
+
+function selectIndianVoice(value){
+
+    if(value === "auto"){
+        selectedIndianVoice = null;
+        return;
+    }
+
+    const voices = window._indianVoices || [];
+    selectedIndianVoice = voices[Number(value)] || null;
+
+    const status = document.getElementById("aiPronunciationStatus");
+
+    if(status && selectedIndianVoice){
+        status.textContent =
+            "🇮🇳 चयनित भारतीय स्वरः " +
+            selectedIndianVoice.name +
+            " — " + selectedIndianVoice.lang;
+    }
+}
+
+/* =====================================================
+   DIRECT SHLOKA SPEAKER
+   Speaks the currently displayed Sanskrit shloka.
+===================================================== */
+
+function speakCurrentShloka(){
+
+    if(!currentश्लोकः){
+        alert("प्रथमं श्लोकं जनयतु।");
+        return;
+    }
+
+    if(!("speechSynthesis" in window)){
+        alert("भवतः ब्राउजर् वाक्-उच्चारणं समर्थयति न।");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const text =
+        currentश्लोकः.text ||
+        currentShloka.sanskrit ||
+        document.getElementById("shloka")?.textContent ||
+        "";
+
+    if(!text.trim()){
+        alert("श्लोकः उपलब्धः नास्ति।");
+        return;
+    }
+
+    const voices = window.speechSynthesis.getVoices();
+
+    /* Prefer an actual Sanskrit voice first, then Indian voices. */
+    const preferred =
+        selectedIndianVoice ||
+        voices.find(v => /^sa[-_]IN$/i.test(v.lang)) ||
+        voices.find(v => /^sa[-_]/i.test(v.lang)) ||
+        voices.find(v => /sanskrit/i.test(v.name)) ||
+        voices.find(v => /^hi[-_]IN$/i.test(v.lang)) ||
+        voices.find(v => /^en[-_]IN$/i.test(v.lang));
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    if(preferred){
+        utterance.voice = preferred;
+        utterance.lang = preferred.lang;
+    }else{
+        utterance.lang = "sa-IN";
+    }
+
+    /* Slower, steady delivery is better for Sanskrit shloka practice. */
+    utterance.rate = 0.72;
+    utterance.pitch = 1.0;
+    utterance.volume = 1.0;
+
+    const button = document.getElementById("speakShlokaBtn");
+    const status = document.getElementById("aiPronunciationStatus");
+
+    if(status){
+        status.textContent = preferred
+            ? "🤖 AI-संस्कृत-स्वरः — " + preferred.name + " द्वारा उच्चारणम्"
+            : "🤖 संस्कृत-उच्चारणम् — sa-IN स्वरः प्रयुज्यते";
+    }
+
+    utterance.onstart = function(){
+        if(button) button.textContent = "🔊 श्लोकः पठ्यते...";
+    };
+
+    utterance.onend = function(){
+        if(button) button.textContent = "🔊 श्लोकं शृणुत";
+    };
+
+    utterance.onerror = function(){
+        if(button) button.textContent = "🔊 श्लोकं शृणुत";
+        if(status) status.textContent =
+            "⚠️ स्वरं पठितुं न शक्यते। Browser मध्ये Sanskrit/Indian voice उपलब्धता जाँचयतु।";
+    };
+
+    window.speechSynthesis.speak(utterance);
+}
+
+/* Some browsers load voices asynchronously. */
+if("speechSynthesis" in window){
+
+    populateIndianVoices();
+
+    window.speechSynthesis.onvoiceschanged = function(){
+        if(typeof loadVoices === "function"){
+            loadVoices();
+        }
+        populateIndianVoices();
+    };
+}
+
+/* =====================================================
+   VOICE RECORDING
+===================================================== */
+
+async function startRecording(){
+
+    if(!currentश्लोकः){
+        alert("प्रथमं श्लोकं जनयतु।");
+        return;
+    }
+
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        alert("ध्वनि-अभिलेखनस्य सुविधा न उपलब्धा। HTTPS अथवा localhost मध्ये पृष्ठं उद्घाटयतु।");
+        return;
+    }
+
+    try{
+
+        recordedStream =
+            await navigator.mediaDevices.getUserMedia({audio:true});
+
+        recordedChunks = [];
+        recordedBlob = null;
+
+        const types = [
+            "audio/webm;codecs=opus",
+            "audio/webm",
+            "audio/ogg;codecs=opus"
+        ];
+
+        const mimeType =
+            types.find(t =>
+                typeof MediaRecorder !== "undefined" &&
+                MediaRecorder.isTypeSupported(t)
+            ) || "";
+
+        mediaRecorder = mimeType
+            ? new MediaRecorder(recordedStream,{mimeType})
+            : new MediaRecorder(recordedStream);
+
+        mediaRecorder.ondataavailable = function(event){
+            if(event.data && event.data.size > 0){
+                recordedChunks.push(event.data);
+            }
+        };
+
+        mediaRecorder.onstop = function(){
+
+            recordedBlob = new Blob(
+                recordedChunks,
+                {type:mediaRecorder.mimeType || "audio/webm"}
+            );
+
+            const audio =
+                document.getElementById("recordedAudio");
+
+            audio.src = URL.createObjectURL(recordedBlob);
+            audio.style.display = "block";
+
+            if(recordedStream){
+                recordedStream.getTracks().forEach(track => track.stop());
+                recordedStream = null;
+            }
+
+            document.getElementById("recordingStatus").textContent =
+                "✓ अभिलेखनं सज्जम् — स्वध्वनिं पुनः श्रोतुं शक्नोति।";
+
+            document.getElementById("recordBtn").disabled = false;
+            document.getElementById("stopRecordBtn").disabled = true;
+        };
+
+        mediaRecorder.start();
+
+        document.getElementById("recordBtn").disabled = true;
+        document.getElementById("stopRecordBtn").disabled = false;
+
+        document.getElementById("recordingStatus").textContent =
+            "🔴 अभिलेखनं प्रचलति — श्लोकं स्पष्टतया उच्चारयतु...";
+
+    }catch(error){
+
+        document.getElementById("recordingStatus").textContent =
+            "⚠️ ध्वन्यनुमतिः न प्राप्ता। Microphone permission जाँचयतु।";
+    }
+}
+
+
+function stopRecording(){
+
+    if(mediaRecorder &&
+       mediaRecorder.state !== "inactive"){
+
+        mediaRecorder.stop();
+    }
+}
+
+
+function playRecording(){
+
+    if(!recordedBlob){
+        alert("प्रथमं स्वध्वनिम् अभिलेखयतु।");
+        return;
+    }
+
+    const audio =
+        document.getElementById("recordedAudio");
+
+    audio.style.display = "block";
+    audio.play();
+}
+
+
+function clearRecording(){
+
+    const audio =
+        document.getElementById("recordedAudio");
+
+    audio.pause();
+
+    if(audio.src){
+        URL.revokeObjectURL(audio.src);
+    }
+
+    audio.removeAttribute("src");
+    audio.load();
+    audio.style.display = "none";
+
+    recordedChunks = [];
+    recordedBlob = null;
+
+    document.getElementById("recordingStatus").textContent =
+        "🧹 अभिलेखनं स्वच्छीकृतम् — नूतनं अभिलेखनं कर्तुं सज्जम्।";
+}
+
+
+/* =====================================================
+   STOP PRACTICE
+===================================================== */
+
+function stopअभ्यासः(){
+
+    if(recognition){
+
+        recognition.stop();
+
+    }
+
+}
+
+
+/* =====================================================
+   BASIC PRONUNCIATION SCORE
+===================================================== */
+
+function normalizeText(text){
+
+    return text
+
+        .toLowerCase()
+
+        .replace(/[।॥,!?;:"'’‘]/g,"")
+
+        .replace(/\s+/g," ")
+
+        .trim();
+
+}
+
+
+function calculateScore(spoken){
+
+    const target =
+        normalizeText(currentश्लोकः.text);
+
+    const user =
+        normalizeText(spoken);
+
+
+    const targetWords =
+        target.split(" ");
+
+    const userWords =
+        user.split(" ");
+
+
+    let matches=0;
+
+
+    targetWords.forEach(word=>{
+
+        if(userWords.includes(word)){
+
+            matches++;
+
+        }
+
+    });
+
+
+    let score =
+        Math.round(
+            (matches/targetWords.length)*100
+        );
+
+
+    if(score>100)
+        score=100;
+
+
+    document.getElementById("score")
+    .textContent =
+        "Pronunciation Match: " + score + "%";
+
+
+    document.getElementById("targetText")
+    .textContent =
+        currentश्लोकः.text;
+
+}
+
+
+/* =====================================================
+   KEYBOARD SHORTCUT
+===================================================== */
+
+document.addEventListener("keydown",function(event){
+
+    if(event.code==="Space" &&
+       event.ctrlKey){
+
+        event.preventDefault();
+
+        speakश्लोकः();
+
+    }
+
+});
+
+
+/* =====================================================
+   SANSKRIT QUIZ
+===================================================== */
+
+const quizQuestions = [
+    {
+        q:"'नमस्ते' इत्यस्य अर्थः कः?",
+        options:["विदा","प्रणामः","भोजनम्","जलम्"],
+        answer:1
+    },
+    {
+        q:"'सूर्यः' इत्यस्य अर्थः कः?",
+        options:["Moon","Sun","River","Tree"],
+        answer:1
+    },
+    {
+        q:"'जलम्' इत्यस्य अर्थः कः?",
+        options:["Fire","Air","Water","Earth"],
+        answer:2
+    },
+    {
+        q:"'विद्या' इत्यस्य अर्थः कः?",
+        options:["Knowledge","Strength","Food","House"],
+        answer:0
+    },
+    {
+        q:"'धन्यवादः' इत्यस्य अर्थः कः?",
+        options:["Good morning","Thank you","Welcome","Good night"],
+        answer:1
+    }
+];
+
+let quizIndex = 0;
+let quizScoreValue = 0;
+let quizAnswered = false;
+
+function renderQuiz(){
+
+    const item = quizQuestions[quizIndex];
+
+    document.getElementById("quizProgress").textContent =
+        "प्रश्नः " + (quizIndex + 1) + " / " + quizQuestions.length;
+
+    document.getElementById("quizQuestion").textContent = item.q;
+
+    const options = document.getElementById("quizOptions");
+    const feedback = document.getElementById("quizFeedback");
+    const next = document.getElementById("quizNext");
+
+    options.innerHTML = "";
+    feedback.textContent = "";
+    next.disabled = true;
+    next.textContent =
+        quizIndex === quizQuestions.length - 1
+        ? "फलम् पश्यतु →"
+        : "अग्रिमः प्रश्नः →";
+
+    quizAnswered = false;
+
+    item.options.forEach((option,index)=>{
+
+        const button = document.createElement("button");
+
+        button.className = "quiz-option";
+        button.textContent = option;
+
+        button.onclick = function(){
+            answerQuiz(index, button);
+        };
+
+        options.appendChild(button);
+    });
+}
+
+function answerQuiz(selected, button){
+
+    if(quizAnswered) return;
+
+    quizAnswered = true;
+
+    const item = quizQuestions[quizIndex];
+    const buttons =
+        document.querySelectorAll(".quiz-option");
+
+    buttons.forEach((b,i)=>{
+        b.disabled = true;
+
+        if(i === item.answer){
+            b.classList.add("correct");
+        }
+    });
+
+    if(selected === item.answer){
+
+        quizScoreValue++;
+
+        document.getElementById("quizFeedback").textContent =
+            "✓ साधु! उत्तरं सम्यक् अस्ति।";
+
+    }else{
+
+        button.classList.add("wrong");
+
+        document.getElementById("quizFeedback").textContent =
+            "✗ पुनः प्रयतताम्। उचितम् उत्तरं हरितवर्णेन दर्शितम्।";
+    }
+
+    document.getElementById("quizNext").disabled = false;
+}
+
+function nextQuizQuestion(){
+
+    if(!quizAnswered) return;
+
+    if(quizIndex === quizQuestions.length - 1){
+
+        document.getElementById("quizQuestion").textContent =
+            "प्रश्नोत्तरी समाप्ता!";
+
+        document.getElementById("quizOptions").innerHTML = "";
+
+        document.getElementById("quizFeedback").textContent = "";
+
+        const score = document.getElementById("quizScore");
+
+        score.style.display = "block";
+
+        score.textContent =
+            "भवतः प्राप्ताङ्कः " +
+            quizScoreValue +
+            " / " +
+            quizQuestions.length;
+
+        document.getElementById("quizNext").textContent =
+            "🔄 पुनः आरभताम्";
+
+        document.getElementById("quizNext").onclick = restartQuiz;
+
+        return;
+    }
+
+    quizIndex++;
+    renderQuiz();
+}
+
+function restartQuiz(){
+
+    quizIndex = 0;
+    quizScoreValue = 0;
+
+    const score = document.getElementById("quizScore");
+    score.style.display = "none";
+
+    document.getElementById("quizNext").onclick =
+        nextQuizQuestion;
+
+    renderQuiz();
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+    if(document.getElementById("quizQuestion")){
+        renderQuiz();
+    }
+});
+
+
+
+/* =====================================================
+   QUOTE OF THE DAY
+===================================================== */
+
+const dailyQuotes = [
+    {
+        quote:"सत्यमेव जयते।",
+        meaning:"सत्यस्य एव विजयः भवति।"
+    },
+    {
+        quote:"विद्या ददाति विनयम्।",
+        meaning:"विद्या मनुष्याय विनयं ददाति।"
+    },
+    {
+        quote:"उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः।",
+        meaning:"केवलैः इच्छाभिः कार्याणि न सिध्यन्ति; प्रयत्नेन एव सफलतां प्राप्नुवन्ति।"
+    },
+    {
+        quote:"वसुधैव कुटुम्बकम्।",
+        meaning:"सम्पूर्णा पृथ्वी एका एव कुटुम्बम् इव अस्ति।"
+    },
+    {
+        quote:"आ नो भद्राः क्रतवो यन्तु विश्वतः।",
+        meaning:"सर्वेभ्यः दिशेभ्यः शुभाः विचाराः अस्मान् प्रति आगच्छन्तु।"
+    },
+    {
+        quote:"योगः कर्मसु कौशलम्।",
+        meaning:"कार्येषु कौशलं योगः इति उच्यते।"
+    },
+    {
+        quote:"न हि ज्ञानेन सदृशं पवित्रमिह विद्यते।",
+        meaning:"अस्मिन् लोके ज्ञानसदृशं पवित्रं किमपि न विद्यते।"
+    }
+];
+
+function newDailyQuote(){
+
+    const item =
+        dailyQuotes[Math.floor(Math.random() * dailyQuotes.length)];
+
+    document.getElementById("dailyQuote").textContent =
+        item.quote;
+
+    document.getElementById("dailyQuoteMeaning").textContent =
+        item.meaning;
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+    if(document.getElementById("dailyQuote")){
+        newDailyQuote();
+    }
+});
+
+
+</script>
+
+</body>
+</html>
